@@ -1,0 +1,628 @@
+******************************************************************************
+                  TI ARM Linker PC v20.2.7                     
+******************************************************************************
+>> Linked Thu Mar 19 14:57:43 2026
+
+OUTPUT FILE NAME:   <lab0.out>
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00003175
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  FLASH                 00000000   00100000  00003b7e  000fc482  R  X
+  SRAM                  20000000   00040000  000082e6  00037d1a  RW X
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00000000    00000000    00003b80   00003b80    r-x
+  00000000    00000000    00000200   00000200    r-- .intvecs
+  00000200    00000200    00003424   00003424    r-x .text
+  00003624    00003624    00000516   00000516    r-- .const
+  00003b3c    00003b3c    00000004   00000004    r-- .init_array
+  00003b40    00003b40    00000040   00000040    r-- .cinit
+20000000    20000000    000082e6   00000000    rw-
+  20000000    20000000    00008028   00000000    rw- .data
+  20008028    20008028    00000200   00000000    rw- .stack
+  20008228    20008228    000000be   00000000    rw- .bss
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.intvecs   0    00000000    00000200     
+                  00000000    00000200     startup_ccs.obj (.intvecs)
+
+.text      0    00000200    00003424     
+                  00000200    00000a4e     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:__TI_printfi)
+                  00000c4e    00000002     startup_ccs.obj (.text:FaultISR)
+                  00000c50    00000270     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_a)
+                  00000ec0    00000200     driverlib.lib : sysctl.obj (.text:SysCtlClockFreqSet)
+                  000010c0    000001d0     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_g)
+                  00001290    000001b6                                   : fd_add_t2.asm.obj (.text)
+                  00001446    0000016e     button.obj (.text:_ZN6Button3fsmEb)
+                  000015b4    0000016c     driverlib.lib : gpio.obj (.text:GPIOPadConfigSet)
+                  00001720    00000154     main.obj (.text:main)
+                  00001874    00000140     button.obj (.text:_ZN6ButtonC1Ehjjj10ButtonPull)
+                  000019b4    0000013c     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_e)
+                  00001af0    00000136                                   : fd_div_t2.asm.obj (.text)
+                  00001c26    00000002     startup_ccs.obj (.text:IntDefaultHandler)
+                  00001c28    00000124     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:fcvt)
+                  00001d4c    00000110                                   : s_scalbn.c.obj (.text:scalbn)
+                  00001e5c    000000fc                                   : fd_mul_t2.asm.obj (.text)
+                  00001f58    000000f4     main.obj (.text:_ZN29_INTERNAL_8_main_cpp_f9572fa819drawStopwatchScreenER9_tContextjb)
+                  0000204c    000000d0     main.obj (.text:_ZN29_INTERNAL_8_main_cpp_f9572fa810drawButtonER9_tContextRK8MyButton)
+                  0000211c    000000d0     timerLib.obj (.text:_ZN5Timer23enablePeripheralForBaseEj)
+                  000021ec    000000c8     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_PixelDrawMultiple)
+                  000022b4    000000bc     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_Init)
+                  00002370    000000b1     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_ltostr)
+                  00002421    00000001     --HOLE-- [fill = 0]
+                  00002422    00000002     startup_ccs.obj (.text:NmiSR)
+                  00002424    000000a8     timerLib.obj (.text:_ZN5Timer5beginEjj)
+                  000024cc    0000009c     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_RectFill)
+                  00002568    0000009c     rtsv7M4_T_le_v4SPD16_eabi.lib : memcpy_t2.asm.obj (.text)
+                  00002604    00000096                                   : ull_div_t2.asm.obj (.text)
+                  0000269a    00000086                                   : fd_cmp_t2.asm.obj (.text:__aeabi_cdcmple)
+                  00002720    00000086                                   : fd_cmp_t2.asm.obj (.text:__aeabi_cdrcmple)
+                  000027a6    00000002                                   : div0.asm.obj (.text)
+                  000027a8    00000084     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_SetDrawFrame)
+                  0000282c    0000007c     HAL_EK_TM4C1294XL_Crystalfontz128x128_ST7735.obj (.text:HAL_LCD_PortInit)
+                  000028a8    0000007c     HAL_EK_TM4C1294XL_Crystalfontz128x128_ST7735.obj (.text:HAL_LCD_SpiInit)
+                  00002924    0000007a     rtsv7M4_T_le_v4SPD16_eabi.lib : memset_t2.asm.obj (.text)
+                  0000299e    0000006e                                   : _printfi.c.obj (.text:_mcpy)
+                  00002a0c    00000068                                   : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
+                  00002a74    00000064                                   : s_frexp.c.obj (.text:frexp)
+                  00002ad8    00000060     driverlib.lib : timer.obj (.text:TimerConfigure)
+                  00002b38    00000060     rtsv7M4_T_le_v4SPD16_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit:__TI_auto_init_nobinit)
+                  00002b98    00000056                                   : _printfi.c.obj (.text:_pconv_f)
+                  00002bee    00000054                                   : _ltoa.c.obj (.text:__TI_ltoa)
+                  00002c42    00000052                                   : _printfi.c.obj (.text:_ecpy)
+                  00002c94    00000050     main.obj (.text:_ZN29_INTERNAL_8_main_cpp_f9572fa817initializeDisplayER9_tContext)
+                  00002ce4    0000004c     driverlib.lib : gpio.obj (.text:GPIOPinConfigure)
+                  00002d30    0000004c     timerLib.obj (.text:_ZNK5Timer6microsEv)
+                  00002d7c    0000004c     rtsv7M4_T_le_v4SPD16_eabi.lib : atoi.c.obj (.text:atoi)
+                  00002dc8    0000004c                                   : snprintf.c.obj (.text:snprintf)
+                  00002e14    0000004a     button.obj (.text:_ZN6Button8debounceEb)
+                  00002e5e    00000002     --HOLE-- [fill = 0]
+                  00002e60    00000048     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_LineDrawH)
+                  00002ea8    00000048     driverlib.lib : sysctl.obj (.text:_SysCtlFrequencyGet)
+                  00002ef0    00000048     rtsv7M4_T_le_v4SPD16_eabi.lib : fd_toi_t2.asm.obj (.text)
+                  00002f38    00000044     HAL_EK_TM4C1294XL_Crystalfontz128x128_ST7735.obj (.text:HAL_LCD_writeCommand)
+                  00002f7c    0000003e     button.obj (.text:_ZN6Button4tickEv)
+                  00002fba    0000003e     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_fcpy)
+                  00002ff8    0000003c     driverlib.lib : ssi.obj (.text:SSIConfigSetExpClk)
+                  00003034    00000038                   : sysctl.obj (.text:SysCtlPeripheralReady)
+                  0000306c    00000038     timerLib.obj (.text:_ZN34_INTERNAL_12_timerLib_cpp_b416d18a11periphReadyEj)
+                  000030a4    00000034     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_Flush)
+                  000030d8    00000034     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_SetOrientation)
+                  0000310c    00000034     driverlib.lib : sysctl.obj (.text:SysCtlPeripheralEnable)
+                  00003140    00000034     main.obj (.text:_ZN29_INTERNAL_8_main_cpp_f9572fa816onPlayPauseClickEv)
+                  00003174    00000034     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
+                  000031a8    00000030     timerLib.obj (.text:_ZN5Timer10isWideBaseEj)
+                  000031d8    00000030     rtsv7M4_T_le_v4SPD16_eabi.lib : snprintf.c.obj (.text:_outs)
+                  00003208    0000002e     button.obj (.text:_ZN6Button5beginEv)
+                  00003236    0000002e     rtsv7M4_T_le_v4SPD16_eabi.lib : i_tofd_t2.asm.obj (.text)
+                  00003264    0000002c     driverlib.lib : gpio.obj (.text:GPIODirModeSet)
+                  00003290    00000028     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_LineDrawV)
+                  000032b8    00000028     button.obj (.text:_ZN6Button12readPhysicalEv)
+                  000032e0    00000020     driverlib.lib : sysctl.obj (.text:_SysCtlMemTimingGet)
+                  00003300    00000020     main.obj (.text:_ZN29_INTERNAL_8_main_cpp_f9572fa812setupButtonsEv)
+                  00003320    00000020     button.obj (.text:_ZN6Button5resetEv)
+                  00003340    0000001e     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_ColorTranslate)
+                  0000335e    00000002     --HOLE-- [fill = 0]
+                  00003360    0000001c     HAL_EK_TM4C1294XL_Crystalfontz128x128_ST7735.obj (.text:HAL_LCD_writeData)
+                  0000337c    0000001c     button.obj (.text:_ZN6Button14applyPadConfigEv)
+                  00003398    0000001c     main.obj (.text:__sti___8_main_cpp_f9572fa8)
+                  000033b4    0000001c     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset:__TI_zero_init_nomemset)
+                  000033d0    0000001c                                   : memccpy.c.obj (.text:memccpy)
+                  000033ec    0000001a     driverlib.lib : gpio.obj (.text:GPIOPinTypeGPIOOutput)
+                  00003406    0000001a     rtsv7M4_T_le_v4SPD16_eabi.lib : s_copysign.c.obj (.text:copysign)
+                  00003420    00000018     driverlib.lib : timer.obj (.text:TimerDisable)
+                  00003438    00000018     timerLib.obj (.text:_ZN5TimerC1Ev)
+                  00003450    00000018     rtsv7M4_T_le_v4SPD16_eabi.lib : snprintf.c.obj (.text:_outc)
+                  00003468    00000016     driverlib.lib : gpio.obj (.text:GPIOPinTypeGPIOInput)
+                  0000347e    00000016                   : gpio.obj (.text:GPIOPinTypeSSI)
+                  00003494    00000016                   : timer.obj (.text:TimerValueGet64)
+                  000034aa    00000016     rtsv7M4_T_le_v4SPD16_eabi.lib : strchr.c.obj (.text:strchr)
+                  000034c0    00000014     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_PixelDraw)
+                  000034d4    00000014     main.obj (.text:_ZN29_INTERNAL_8_main_cpp_f9572fa814configureTimerER5Timer)
+                  000034e8    00000014     rtsv7M4_T_le_v4SPD16_eabi.lib : strlen.c.obj (.text:strlen)
+                  000034fc    00000012     driverlib.lib : timer.obj (.text:TimerLoadSet)
+                  0000350e    00000012     timerLib.obj (.text:_ZNK5Timer6millisEv)
+                  00003520    00000012     rtsv7M4_T_le_v4SPD16_eabi.lib : wcslen.c.obj (.text:wcslen)
+                  00003532    00000002     --HOLE-- [fill = 0]
+                  00003534    00000010     driverlib.lib : fpu.obj (.text:FPUEnable)
+                  00003544    00000010                   : fpu.obj (.text:FPULazyStackingEnable)
+                  00003554    00000010                   : interrupt.obj (.text:IntMasterDisable)
+                  00003564    00000010                   : interrupt.obj (.text:IntMasterEnable)
+                  00003574    0000000e                   : timer.obj (.text:TimerEnable)
+                  00003582    0000000e     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
+                  00003590    0000000c     driverlib.lib : cpu.obj (.text:CPUcpsid)
+                  0000359c    0000000c                   : cpu.obj (.text:CPUcpsie)
+                  000035a8    0000000a                   : ssi.obj (.text:SSIDataPut)
+                  000035b2    0000000a                   : ssi.obj (.text:SSIEnable)
+                  000035bc    0000000a                   : timer.obj (.text:TimerValueGet)
+                  000035c6    0000000a     button.obj (.text:_ZN6Button10wasPressedEv)
+                  000035d0    0000000a     button.obj (.text:_ZN6Button11wasReleasedEv)
+                  000035da    00000008     driverlib.lib : ssi.obj (.text:SSIBusy)
+                  000035e2    00000002     --HOLE-- [fill = 0]
+                  000035e4    00000008     rtsv7M4_T_le_v4SPD16_eabi.lib : errno.c.obj (.text:__aeabi_errno_addr)
+                  000035ec    00000006     driverlib.lib : gpio.obj (.text:GPIOPinRead)
+                  000035f2    00000006                   : gpio.obj (.text:GPIOPinWrite)
+                  000035f8    00000006     startup_ccs.obj (.text:ResetISR)
+                  000035fe    00000006     driverlib.lib : sysctl.obj (.text:SysCtlDelay)
+                  00003604    00000006                   : timer.obj (.text:TimerClockSourceSet)
+                  0000360a    00000006                   : timer.obj (.text:TimerLoadSet64)
+                  00003610    00000004     button.obj (.text:_ZN6Button13setDebounceMsEi)
+                  00003614    00000004     button.obj (.text:_ZN6Button17setTickIntervalMsEj)
+                  00003618    00000004     button.obj (.text:_ZN6Button8newStateENS_12StateMachineE)
+                  0000361c    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : pre_init.c.obj (.text:_system_pre_init)
+                  00003620    00000004                                   : exit.c.obj (.text:abort:abort)
+
+.const     0    00003624    00000516     
+                  00003624    000001b0     driverlib.lib : sysctl.obj (.const:g_pppui32XTALtoVCO)
+                  000037d4    00000101     rtsv7M4_T_le_v4SPD16_eabi.lib : ctype.c.obj (.const:.string:_ctypes_)
+                  000038d5    00000003     --HOLE-- [fill = 0]
+                  000038d8    00000090     driverlib.lib : gpio.obj (.const:g_pui32GPIOBaseAddrs)
+                  00003968    0000006c                   : sysctl.obj (.const:g_pui32Xtals)
+                  000039d4    00000060     button.obj (.const:.string:digital_pin_to_bit_mask)
+                  00003a34    00000060     button.obj (.const:.string:digital_pin_to_port)
+                  00003a94    00000040     button.obj (.const:port_to_base)
+                  00003ad4    00000030     driverlib.lib : sysctl.obj (.const:g_sXTALtoMEMTIM)
+                  00003b04    00000028     Crystalfontz128x128_ST7735.obj (.const:g_sCrystalfontz128x128)
+                  00003b2c    00000008     driverlib.lib : sysctl.obj (.const:g_pui32VCOFrequencies)
+                  00003b34    00000006     main.obj (.const:.string)
+
+.cinit     0    00003b40    00000040     
+                  00003b40    0000001b     (.cinit..data.load) [load image, compression = lzss]
+                  00003b5b    00000001     --HOLE-- [fill = 0]
+                  00003b5c    0000000c     (__TI_handler_table)
+                  00003b68    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  00003b70    00000010     (__TI_cinit_table)
+
+.init_array 
+*          0    00003b3c    00000004     
+                  00003b3c    00000004     main.obj (.init_array)
+
+.data      0    20000000    00008028     UNINITIALIZED
+                  20000000    00008000     Crystalfontz128x128_ST7735.obj (.data:Lcd_buffer)
+                  20008000    00000018     main.obj (.data:btnStart)
+                  20008018    00000009     main.obj (.data)
+                  20008021    00000003     --HOLE--
+                  20008024    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : errno.c.obj (.data)
+
+.bss       0    20008228    000000be     UNINITIALIZED
+                  20008228    000000b4     main.obj (.bss:btnPlayPause)
+                  200082dc    00000002     (.common:Lcd_ScreenHeigth)
+                  200082de    00000002     (.common:Lcd_ScreenWidth)
+                  200082e0    00000002     (.common:Lcd_TouchTrim)
+                  200082e2    00000001     (.common:Lcd_FlagRead)
+                  200082e3    00000001     (.common:Lcd_FontSolid)
+                  200082e4    00000001     (.common:Lcd_Orientation)
+                  200082e5    00000001     (.common:Lcd_PenSolid)
+
+.stack     0    20008028    00000200     UNINITIALIZED
+                  20008028    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.stack)
+                  2000802c    000001fc     --HOLE--
+
+__llvm_prf_cnts 
+*          0    20000000    00000000     UNINITIALIZED
+
+.binit     0    00000000    00000000     
+
+MODULE SUMMARY
+
+       Module                                             code    ro data   rw data
+       ------                                             ----    -------   -------
+    .\
+       main.obj                                           1004    10        213    
+       startup_ccs.obj                                    12      512       0      
+    +--+--------------------------------------------------+-------+---------+---------+
+       Total:                                             1016    522       213    
+                                                                                   
+    .\libraries\buttonsDriver\
+       button.obj                                         1000    256       0      
+    +--+--------------------------------------------------+-------+---------+---------+
+       Total:                                             1000    256       0      
+                                                                                   
+    .\libraries\display\
+       Crystalfontz128x128_ST7735.obj                     942     40        32778  
+       HAL_EK_TM4C1294XL_Crystalfontz128x128_ST7735.obj   344     0         0      
+    +--+--------------------------------------------------+-------+---------+---------+
+       Total:                                             1286    40        32778  
+                                                                                   
+    .\libraries\timerLib\
+       timerLib.obj                                       598     0         0      
+    +--+--------------------------------------------------+-------+---------+---------+
+       Total:                                             598     0         0      
+                                                                                   
+    C:/ti/TivaWare_C_Series-2.2.0.295/driverlib/ccs/Debug/driverlib.lib
+       sysctl.obj                                         730     596       0      
+       gpio.obj                                           566     144       0      
+       timer.obj                                          196     0         0      
+       ssi.obj                                            88      0         0      
+       fpu.obj                                            32      0         0      
+       interrupt.obj                                      32      0         0      
+       cpu.obj                                            24      0         0      
+    +--+--------------------------------------------------+-------+---------+---------+
+       Total:                                             1668    740       0      
+                                                                                   
+    C:\ti\ccs1281\ccs\tools\compiler\ti-cgt-arm_20.2.7.LTS\lib\rtsv7M4_T_le_v4SPD16_eabi.lib
+       _printfi.c.obj                                     4851    0         0      
+       fd_add_t2.asm.obj                                  438     0         0      
+       fd_div_t2.asm.obj                                  310     0         0      
+       s_scalbn.c.obj                                     272     0         0      
+       fd_cmp_t2.asm.obj                                  268     0         0      
+       ctype.c.obj                                        0       257       0      
+       fd_mul_t2.asm.obj                                  252     0         0      
+       memcpy_t2.asm.obj                                  156     0         0      
+       ull_div_t2.asm.obj                                 150     0         0      
+       snprintf.c.obj                                     148     0         0      
+       memset_t2.asm.obj                                  122     0         0      
+       copy_decompress_lzss.c.obj                         104     0         0      
+       s_frexp.c.obj                                      100     0         0      
+       autoinit.c.obj                                     96      0         0      
+       _ltoa.c.obj                                        84      0         0      
+       atoi.c.obj                                         76      0         0      
+       fd_toi_t2.asm.obj                                  72      0         0      
+       boot_cortex_m.c.obj                                52      0         0      
+       i_tofd_t2.asm.obj                                  46      0         0      
+       copy_zero_init.c.obj                               28      0         0      
+       memccpy.c.obj                                      28      0         0      
+       s_copysign.c.obj                                   26      0         0      
+       strchr.c.obj                                       22      0         0      
+       strlen.c.obj                                       20      0         0      
+       wcslen.c.obj                                       18      0         0      
+       copy_decompress_none.c.obj                         14      0         0      
+       errno.c.obj                                        8       0         4      
+       exit.c.obj                                         4       0         0      
+       pre_init.c.obj                                     4       0         0      
+       div0.asm.obj                                       2       0         0      
+    +--+--------------------------------------------------+-------+---------+---------+
+       Total:                                             7771    257       4      
+                                                                                   
+       Stack:                                             0       0         512    
+       Linker Generated:                                  0       63        0      
+    +--+--------------------------------------------------+-------+---------+---------+
+       Grand Total:                                       13339   1878      33507  
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 00003b70 records: 2, size/record: 8, table size: 16
+	.data: load addr=00003b40, load size=0000001b bytes, run addr=20000000, run size=00008028 bytes, compression=lzss
+	.bss: load addr=00003b68, load size=00000008 bytes, run addr=20008228, run size=000000be bytes, compression=zero_init
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 00003b5c records: 3, size/record: 4, table size: 12
+	index: 0, handler: __TI_decompress_lzss
+	index: 1, handler: __TI_decompress_none
+	index: 2, handler: __TI_zero_init
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                                  
+-------   ----                                  
+00003621  C$$EXIT                               
+00003591  CPUcpsid                              
+0000359d  CPUcpsie                              
+000022b5  Crystalfontz128x128_Init              
+000027a9  Crystalfontz128x128_SetDrawFrame      
+000030d9  Crystalfontz128x128_SetOrientation    
+00003535  FPUEnable                             
+00003545  FPULazyStackingEnable                 
+00003265  GPIODirModeSet                        
+000015b5  GPIOPadConfigSet                      
+00002ce5  GPIOPinConfigure                      
+000035ed  GPIOPinRead                           
+00003469  GPIOPinTypeGPIOInput                  
+000033ed  GPIOPinTypeGPIOOutput                 
+0000347f  GPIOPinTypeSSI                        
+000035f3  GPIOPinWrite                          
+UNDEFED   GrContextFontSet                      
+UNDEFED   GrContextInit                         
+UNDEFED   GrFontBaselineGet                     
+UNDEFED   GrRectDraw                            
+UNDEFED   GrRectFill                            
+UNDEFED   GrStringDraw                          
+UNDEFED   GrStringWidthGet                      
+0000282d  HAL_LCD_PortInit                      
+000028a9  HAL_LCD_SpiInit                       
+00002f39  HAL_LCD_writeCommand                  
+00003361  HAL_LCD_writeData                     
+00003555  IntMasterDisable                      
+00003565  IntMasterEnable                       
+200082e2  Lcd_FlagRead                          
+200082e3  Lcd_FontSolid                         
+200082e4  Lcd_Orientation                       
+200082e5  Lcd_PenSolid                          
+200082dc  Lcd_ScreenHeigth                      
+200082de  Lcd_ScreenWidth                       
+200082e0  Lcd_TouchTrim                         
+20000000  Lcd_buffer                            
+000035f9  ResetISR                              
+00003b3c  SHT$$INIT_ARRAY$$Base                 
+00003b40  SHT$$INIT_ARRAY$$Limit                
+000035db  SSIBusy                               
+00002ff9  SSIConfigSetExpClk                    
+000035a9  SSIDataPut                            
+000035b3  SSIEnable                             
+00000ec1  SysCtlClockFreqSet                    
+000035ff  SysCtlDelay                           
+0000310d  SysCtlPeripheralEnable                
+00003035  SysCtlPeripheralReady                 
+00003605  TimerClockSourceSet                   
+00002ad9  TimerConfigure                        
+00003421  TimerDisable                          
+00003575  TimerEnable                           
+000034fd  TimerLoadSet                          
+0000360b  TimerLoadSet64                        
+000035bd  TimerValueGet                         
+00003495  TimerValueGet64                       
+000031a9  _ZN5Timer10isWideBaseEj               
+0000211d  _ZN5Timer23enablePeripheralForBaseEj  
+00002425  _ZN5Timer5beginEjj                    
+00003439  _ZN5TimerC1Ev                         
+00003439  _ZN5TimerC2Ev                         
+000035c7  _ZN6Button10wasPressedEv              
+000035d1  _ZN6Button11wasReleasedEv             
+000032b9  _ZN6Button12readPhysicalEv            
+00003611  _ZN6Button13setDebounceMsEi           
+0000337d  _ZN6Button14applyPadConfigEv          
+00003615  _ZN6Button17setTickIntervalMsEj       
+00001447  _ZN6Button3fsmEb                      
+00002f7d  _ZN6Button4tickEv                     
+00003209  _ZN6Button5beginEv                    
+00003321  _ZN6Button5resetEv                    
+00002e15  _ZN6Button8debounceEb                 
+00003619  _ZN6Button8newStateENS_12StateMachineE
+00001875  _ZN6ButtonC1Ehjjj10ButtonPull         
+00001875  _ZN6ButtonC2Ehjjj10ButtonPull         
+00002d31  _ZNK5Timer6microsEv                   
+0000350f  _ZNK5Timer6millisEv                   
+20008228  __STACK_END                           
+00000200  __STACK_SIZE                          
+20008228  __STACK_TOP                           
+00003b70  __TI_CINIT_Base                       
+00003b80  __TI_CINIT_Limit                      
+00003b5c  __TI_Handler_Table_Base               
+00003b68  __TI_Handler_Table_Limit              
+00002b39  __TI_auto_init_nobinit                
+00002a0d  __TI_decompress_lzss                  
+00003583  __TI_decompress_none                  
+00002bef  __TI_ltoa                             
+ffffffff  __TI_pprof_out_hndl                   
+00000201  __TI_printfi                          
+ffffffff  __TI_prof_data_size                   
+ffffffff  __TI_prof_data_start                  
+00000000  __TI_static_base__                    
+000033b5  __TI_zero_init_nomemset               
+0000269b  __aeabi_cdcmpeq                       
+0000269b  __aeabi_cdcmple                       
+00002721  __aeabi_cdrcmple                      
+00002ef1  __aeabi_d2iz                          
+0000129b  __aeabi_dadd                          
+00001af1  __aeabi_ddiv                          
+00001e5d  __aeabi_dmul                          
+00001291  __aeabi_dsub                          
+000035e5  __aeabi_errno_addr                    
+00003237  __aeabi_i2d                           
+000027a7  __aeabi_idiv0                         
+000027a7  __aeabi_ldiv0                         
+00002925  __aeabi_memclr                        
+00002925  __aeabi_memclr4                       
+00002925  __aeabi_memclr8                       
+00002569  __aeabi_memcpy                        
+00002569  __aeabi_memcpy4                       
+00002569  __aeabi_memcpy8                       
+00002927  __aeabi_memset                        
+00002927  __aeabi_memset4                       
+00002927  __aeabi_memset8                       
+00002605  __aeabi_uldivmod                      
+ffffffff  __binit__                             
+ffffffff  __c_args__                            
+UNDEFED   __mpu_init                            
+20008028  __stack                               
+20000000  __start___llvm_prf_cnts               
+00003399  __sti___8_main_cpp_f9572fa8           
+20000000  __stop___llvm_prf_cnts                
+00003175  _c_int00_noargs                       
+000037d4  _ctypes_                              
+UNDEFED   _system_post_cinit                    
+0000361d  _system_pre_init                      
+00003621  abort                                 
+00002d7d  atoi                                  
+ffffffff  binit                                 
+00003407  copysign                              
+00003407  copysignl                             
+20008024  errno                                 
+00002a75  frexp                                 
+00002a75  frexpl                                
+20008020  gRunning                              
+2000801c  gStopwatchMs                          
+20008018  gSystemClock                          
+00000000  g_pfnVectors                          
+00003b04  g_sCrystalfontz128x128                
+UNDEFED   g_sFontFixed6x8                       
+00001d4d  ldexp                                 
+00001d4d  ldexpl                                
+00001721  main                                  
+000033d1  memccpy                               
+00002569  memcpy                                
+0000292d  memset                                
+00001d4d  scalbn                                
+00001d4d  scalbnl                               
+00002dc9  snprintf                              
+000034ab  strchr                                
+000034e9  strlen                                
+00003521  wcslen                                
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                                  
+-------   ----                                  
+00000000  __TI_static_base__                    
+00000000  g_pfnVectors                          
+00000200  __STACK_SIZE                          
+00000201  __TI_printfi                          
+00000ec1  SysCtlClockFreqSet                    
+00001291  __aeabi_dsub                          
+0000129b  __aeabi_dadd                          
+00001447  _ZN6Button3fsmEb                      
+000015b5  GPIOPadConfigSet                      
+00001721  main                                  
+00001875  _ZN6ButtonC1Ehjjj10ButtonPull         
+00001875  _ZN6ButtonC2Ehjjj10ButtonPull         
+00001af1  __aeabi_ddiv                          
+00001d4d  ldexp                                 
+00001d4d  ldexpl                                
+00001d4d  scalbn                                
+00001d4d  scalbnl                               
+00001e5d  __aeabi_dmul                          
+0000211d  _ZN5Timer23enablePeripheralForBaseEj  
+000022b5  Crystalfontz128x128_Init              
+00002425  _ZN5Timer5beginEjj                    
+00002569  __aeabi_memcpy                        
+00002569  __aeabi_memcpy4                       
+00002569  __aeabi_memcpy8                       
+00002569  memcpy                                
+00002605  __aeabi_uldivmod                      
+0000269b  __aeabi_cdcmpeq                       
+0000269b  __aeabi_cdcmple                       
+00002721  __aeabi_cdrcmple                      
+000027a7  __aeabi_idiv0                         
+000027a7  __aeabi_ldiv0                         
+000027a9  Crystalfontz128x128_SetDrawFrame      
+0000282d  HAL_LCD_PortInit                      
+000028a9  HAL_LCD_SpiInit                       
+00002925  __aeabi_memclr                        
+00002925  __aeabi_memclr4                       
+00002925  __aeabi_memclr8                       
+00002927  __aeabi_memset                        
+00002927  __aeabi_memset4                       
+00002927  __aeabi_memset8                       
+0000292d  memset                                
+00002a0d  __TI_decompress_lzss                  
+00002a75  frexp                                 
+00002a75  frexpl                                
+00002ad9  TimerConfigure                        
+00002b39  __TI_auto_init_nobinit                
+00002bef  __TI_ltoa                             
+00002ce5  GPIOPinConfigure                      
+00002d31  _ZNK5Timer6microsEv                   
+00002d7d  atoi                                  
+00002dc9  snprintf                              
+00002e15  _ZN6Button8debounceEb                 
+00002ef1  __aeabi_d2iz                          
+00002f39  HAL_LCD_writeCommand                  
+00002f7d  _ZN6Button4tickEv                     
+00002ff9  SSIConfigSetExpClk                    
+00003035  SysCtlPeripheralReady                 
+000030d9  Crystalfontz128x128_SetOrientation    
+0000310d  SysCtlPeripheralEnable                
+00003175  _c_int00_noargs                       
+000031a9  _ZN5Timer10isWideBaseEj               
+00003209  _ZN6Button5beginEv                    
+00003237  __aeabi_i2d                           
+00003265  GPIODirModeSet                        
+000032b9  _ZN6Button12readPhysicalEv            
+00003321  _ZN6Button5resetEv                    
+00003361  HAL_LCD_writeData                     
+0000337d  _ZN6Button14applyPadConfigEv          
+00003399  __sti___8_main_cpp_f9572fa8           
+000033b5  __TI_zero_init_nomemset               
+000033d1  memccpy                               
+000033ed  GPIOPinTypeGPIOOutput                 
+00003407  copysign                              
+00003407  copysignl                             
+00003421  TimerDisable                          
+00003439  _ZN5TimerC1Ev                         
+00003439  _ZN5TimerC2Ev                         
+00003469  GPIOPinTypeGPIOInput                  
+0000347f  GPIOPinTypeSSI                        
+00003495  TimerValueGet64                       
+000034ab  strchr                                
+000034e9  strlen                                
+000034fd  TimerLoadSet                          
+0000350f  _ZNK5Timer6millisEv                   
+00003521  wcslen                                
+00003535  FPUEnable                             
+00003545  FPULazyStackingEnable                 
+00003555  IntMasterDisable                      
+00003565  IntMasterEnable                       
+00003575  TimerEnable                           
+00003583  __TI_decompress_none                  
+00003591  CPUcpsid                              
+0000359d  CPUcpsie                              
+000035a9  SSIDataPut                            
+000035b3  SSIEnable                             
+000035bd  TimerValueGet                         
+000035c7  _ZN6Button10wasPressedEv              
+000035d1  _ZN6Button11wasReleasedEv             
+000035db  SSIBusy                               
+000035e5  __aeabi_errno_addr                    
+000035ed  GPIOPinRead                           
+000035f3  GPIOPinWrite                          
+000035f9  ResetISR                              
+000035ff  SysCtlDelay                           
+00003605  TimerClockSourceSet                   
+0000360b  TimerLoadSet64                        
+00003611  _ZN6Button13setDebounceMsEi           
+00003615  _ZN6Button17setTickIntervalMsEj       
+00003619  _ZN6Button8newStateENS_12StateMachineE
+0000361d  _system_pre_init                      
+00003621  C$$EXIT                               
+00003621  abort                                 
+000037d4  _ctypes_                              
+00003b04  g_sCrystalfontz128x128                
+00003b3c  SHT$$INIT_ARRAY$$Base                 
+00003b40  SHT$$INIT_ARRAY$$Limit                
+00003b5c  __TI_Handler_Table_Base               
+00003b68  __TI_Handler_Table_Limit              
+00003b70  __TI_CINIT_Base                       
+00003b80  __TI_CINIT_Limit                      
+20000000  Lcd_buffer                            
+20000000  __start___llvm_prf_cnts               
+20000000  __stop___llvm_prf_cnts                
+20008018  gSystemClock                          
+2000801c  gStopwatchMs                          
+20008020  gRunning                              
+20008024  errno                                 
+20008028  __stack                               
+20008228  __STACK_END                           
+20008228  __STACK_TOP                           
+200082dc  Lcd_ScreenHeigth                      
+200082de  Lcd_ScreenWidth                       
+200082e0  Lcd_TouchTrim                         
+200082e2  Lcd_FlagRead                          
+200082e3  Lcd_FontSolid                         
+200082e4  Lcd_Orientation                       
+200082e5  Lcd_PenSolid                          
+ffffffff  __TI_pprof_out_hndl                   
+ffffffff  __TI_prof_data_size                   
+ffffffff  __TI_prof_data_start                  
+ffffffff  __binit__                             
+ffffffff  __c_args__                            
+ffffffff  binit                                 
+UNDEFED   GrContextFontSet                      
+UNDEFED   GrContextInit                         
+UNDEFED   GrFontBaselineGet                     
+UNDEFED   GrRectDraw                            
+UNDEFED   GrRectFill                            
+UNDEFED   GrStringDraw                          
+UNDEFED   GrStringWidthGet                      
+UNDEFED   __mpu_init                            
+UNDEFED   _system_post_cinit                    
+UNDEFED   g_sFontFixed6x8                       
+
+[153 symbols]
