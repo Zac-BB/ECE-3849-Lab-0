@@ -36,13 +36,15 @@ struct MyButton {
 };
 
 // One on-screen button: Play / Pause
-static MyButton btnStart = {39, 80, 50, 28, "PLAY", false};
+static MyButton btnStart = {15, 80, 40, 28, "PLAY", false};
+static MyButton btnReset = {70, 80, 40, 28, "Reset", false};
+
 
 // ============================================================================
 // Hardware button
 // ============================================================================
 static Button btnPlayPause(S1);  // S1 → Play/Pause
-
+static Button btnResetPhysical(S2);  // S2 → Reset
 // ============================================================================
 // Function prototypes
 // ============================================================================
@@ -52,8 +54,10 @@ static void setupButtons();
 static void drawStopwatchScreen(tContext &context, uint32_t currentMs, bool running);
 static void drawButton(tContext &context, const MyButton &btn);
 
-static void onPlayPauseClick();
+static void onPlayPauseClick(tContext &context);
 static void onPlayPauseRelease();
+static void onResetClick();
+static void onReseteRelease();
 
 // ============================================================================
 // MAIN PROGRAM
@@ -82,23 +86,38 @@ int main(void)
     uint32_t lastDisplayedSec = static_cast<uint32_t>(-1);
     bool lastRunning = !gRunning;
 
+    btnPlayPause.setDebounceMs(30);
+    btnResetPhysical.setDebounceMs(30);
+
     while (true) {
         // --- Poll physical button ---
         if (buttonTick >= BUTTON_TICK_MS) {
             btnPlayPause.tick();
+            btnResetPhysical.tick();
             buttonTick = 0;
         }
 
+
         // --- Handle Play/Pause button ---
+
         if (btnPlayPause.wasPressed()) {
             btnStart.pressed = true;
-            onPlayPauseClick();
+            onPlayPauseClick(sContext);
         }
         if (btnPlayPause.wasReleased()) {
             btnStart.pressed = false;
             onPlayPauseRelease();
         }
 
+//        // --- Handle Reset button ---
+        if (btnResetPhysical.wasPressed()){
+            btnReset.pressed = true;
+            onResetClick();
+        }
+        if (btnResetPhysical.wasReleased()) {
+            btnReset.pressed = false;
+            onReseteRelease();
+        }
         // --- Stopwatch logic ---
         if (gRunning) {
             uint32_t delta = stopwatchTick;
@@ -111,13 +130,14 @@ int main(void)
         }
 
         // --- Update screen if needed ---
-        uint32_t currentSec = gStopwatchMs / 1000U;
+        uint32_t currentSec = gStopwatchMs ;
         if ((currentSec != lastDisplayedSec) ||
             (gRunning != lastRunning) ||
             (displayTick >= DISPLAY_REFRESH_MS)) {
 
-            drawStopwatchScreen(sContext, currentSec, gRunning);
+            drawStopwatchScreen(sContext, currentSec / 1000U , gRunning);
             drawButton(sContext, btnStart);
+            drawButton(sContext, btnReset);
 
             #ifdef GrFlush
             GrFlush(&sContext);
@@ -171,9 +191,13 @@ static void drawStopwatchScreen(tContext &context, uint32_t currentSec, bool run
     GrContextForegroundSet(&context, ClrCyan);
     GrStringDrawCentered(&context, "STOPWATCH", -1, 64, 15, false);
 
+    GrContextForegroundSet(&context, ClrCyan);
+    GrStringDrawCentered(&context, gRunning ? "Running" : "Stopped", -1, 64, 65, false);
     // Draw seconds counter centered
-    char str[10];
-    snprintf(str, sizeof(str), "%02u s", currentSec);
+    char str[16];
+    uint32_t minutes = currentSec / 60;
+    uint32_t hours = minutes / 60;
+    snprintf(str, sizeof(str), "%02u:%02u:%02u:%03u", hours, minutes, currentSec, gStopwatchMs % 1000);
 
     GrContextForegroundSet(&context, running ? ClrYellow : ClrOlive);
     GrStringDrawCentered(&context, str, -1, 64, 50, false);
@@ -199,13 +223,26 @@ static void drawButton(tContext &context, const MyButton &btn)
 // ============================================================================
 // Button callbacks
 // ============================================================================
-static void onPlayPauseClick()
+static void onPlayPauseClick(tContext &context)
 {
     gRunning = !gRunning;
     btnStart.label = gRunning ? "PAUSE" : "PLAY";
+
 }
 
 static void onPlayPauseRelease()
+{
+    // Optional visual or sound feedback
+}
+
+static void onResetClick()
+{
+    gRunning = false;
+    gStopwatchMs = 0;
+
+}
+
+static void onReseteRelease()
 {
     // Optional visual or sound feedback
 }
